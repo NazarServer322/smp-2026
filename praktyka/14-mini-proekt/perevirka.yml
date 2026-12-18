@@ -1,0 +1,46 @@
+name: Перевірка Python
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  kompiliatsiia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Компілюю всі .py
+        run: python -m compileall -q .
+
+  perevirky:
+    needs: kompiliatsiia
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Встановлюю бібліотеки
+        run: python -m pip install pyyaml
+
+      - name: Робота 8 — SQL JOIN
+        run: python praktyka/08-sql-join/perevir.py
+
+      - name: Робота 9 — міні-мови
+        run: python praktyka/09-mini-movy/perevir.py
+
+      - name: Робота 12 — процес
+        run: python praktyka/12-process/perevir.py
+
+      - name: Робота 14 — міні-проєкт
+        run: python praktyka/14-mini-proekt/perevir.py
